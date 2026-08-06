@@ -1,0 +1,127 @@
+{
+  "$id": "module.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attributes": {
+      "type": "object"
+    },
+    "capability_tags": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "description": {
+      "type": "string"
+    },
+    "incompatible_with": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "mission_types": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "module_id": {
+      "pattern": "^[A-Z0-9-]+$",
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "field": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "review_status": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": "string"
+          },
+          "source_type": {
+            "enum": [
+              "paper_exact",
+              "author_confirmed",
+              "inferred",
+              "synthetic"
+            ]
+          }
+        },
+        "required": [
+          "field",
+          "source_type",
+          "source_ref",
+          "confidence",
+          "note",
+          "review_status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "provides_interfaces": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "requires_interfaces": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "subsystem": {
+      "enum": [
+        "bomb_body",
+        "warhead",
+        "fuze",
+        "stabilization_control",
+        "guidance",
+        "power_propulsion"
+      ]
+    },
+    "target_classes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "module_id",
+    "name",
+    "subsystem",
+    "description",
+    "capability_tags",
+    "provides_interfaces",
+    "requires_interfaces",
+    "attributes",
+    "provenance"
+  ],
+  "title": "Reconstructed conceptual module",
+  "type": "object"
+}

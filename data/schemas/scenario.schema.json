@@ -1,0 +1,89 @@
+{
+  "$id": "scenario.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "const": "en"
+    },
+    "provenance": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "field": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "review_status": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": "string"
+          },
+          "source_type": {
+            "enum": [
+              "paper_exact",
+              "author_confirmed",
+              "inferred",
+              "synthetic"
+            ]
+          }
+        },
+        "required": [
+          "field",
+          "source_type",
+          "source_ref",
+          "confidence",
+          "note",
+          "review_status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "required_slots": {
+      "items": {
+        "enum": [
+          "bomb_body",
+          "warhead",
+          "fuze",
+          "stabilization_control",
+          "guidance",
+          "power_propulsion"
+        ]
+      },
+      "type": "array"
+    },
+    "requirement_text": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "split",
+    "requirement_text",
+    "required_slots",
+    "provenance"
+  ],
+  "title": "Reconstructed benchmark scenario",
+  "type": "object"
+}

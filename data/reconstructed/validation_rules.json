@@ -1,0 +1,48 @@
+{
+  "known_case": {
+    "expected_missing_interfaces": [
+      "CTRL-GUIDE-LINK",
+      "GUIDANCE-COMPUTE-SERVICE"
+    ],
+    "expected_violation": "RULE-INTERFACE-CLOSURE",
+    "invalid_replacement": {
+      "replace": "GDS-COMP-MAIN",
+      "with": "GDS-SEEK-IIR"
+    },
+    "source_ref": "Section 6.4.3, pages 071002-12 to 071002-13",
+    "task_id": "T01-LOW-COST-ANTI-CONVOY"
+  },
+  "rules": [
+    {
+      "description": "A complete solution selects exactly one module for every required subsystem slot.",
+      "kind": "structural",
+      "rule_id": "RULE-ONE-MODULE-PER-SLOT"
+    },
+    {
+      "description": "Every required interface must be provided by another selected module or declared as an external scenario interface.",
+      "kind": "compatibility",
+      "rule_id": "RULE-INTERFACE-CLOSURE"
+    },
+    {
+      "description": "Every explicit module dependency must be selected.",
+      "kind": "compatibility",
+      "rule_id": "RULE-DEPENDENCY-CLOSURE"
+    },
+    {
+      "description": "No selected module may list another selected module as incompatible.",
+      "kind": "compatibility",
+      "rule_id": "RULE-INCOMPATIBILITY"
+    },
+    {
+      "description": "Each selected module must satisfy the task's tag, reliability, environment, and cost requirements for its slot.",
+      "kind": "requirement",
+      "rule_id": "RULE-SLOT-CONSTRAINTS"
+    },
+    {
+      "description": "The total cost score and average reliability must satisfy task-level thresholds.",
+      "kind": "requirement",
+      "rule_id": "RULE-SYSTEM-BUDGET"
+    }
+  ],
+  "ruleset_id": "concept-validity-rules-v1.0.0"
+}

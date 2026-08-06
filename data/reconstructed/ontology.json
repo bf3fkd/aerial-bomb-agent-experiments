@@ -1,0 +1,69 @@
+{
+  "entity_types": [
+    "WeaponPlatform",
+    "Subsystem",
+    "Component",
+    "GuidanceSystem",
+    "Warhead",
+    "PropulsionSystem",
+    "PerformanceParameter",
+    "TacticalIndicator",
+    "MissionConcept",
+    "TargetType",
+    "Interface",
+    "Capability"
+  ],
+  "ontology_id": "aerial-bomb-concept-reconstructed-v1",
+  "paper_exact_entity_types": [
+    "WeaponPlatform",
+    "Subsystem",
+    "Component",
+    "GuidanceSystem",
+    "Warhead",
+    "PropulsionSystem",
+    "PerformanceParameter",
+    "TacticalIndicator",
+    "MissionConcept",
+    "TargetType"
+  ],
+  "paper_exact_relation_types": [
+    "isPartOf",
+    "composedOf",
+    "hasFunction",
+    "controlledBy",
+    "hasParameter",
+    "hasIndicator",
+    "isEffectiveAgainst",
+    "usedInMission"
+  ],
+  "provenance": [
+    {
+      "confidence": 1.0,
+      "field": "paper ontology types",
+      "note": "Types and relationships printed in the paper.",
+      "review_status": "paper_verified",
+      "source_ref": "Table 1, page 071002-5",
+      "source_type": "paper_exact"
+    },
+    {
+      "confidence": 0.8,
+      "field": "Interface, Capability, providesInterface and requiresInterface",
+      "note": "Extensions needed to operationalize deterministic validation.",
+      "review_status": "pending_author_review",
+      "source_ref": "Sections 3.2 and 6.4.3",
+      "source_type": "inferred"
+    }
+  ],
+  "relation_types": [
+    "isPartOf",
+    "composedOf",
+    "hasFunction",
+    "controlledBy",
+    "hasParameter",
+    "hasIndicator",
+    "isEffectiveAgainst",
+    "usedInMission",
+    "providesInterface",
+    "requiresInterface"
+  ]
+}

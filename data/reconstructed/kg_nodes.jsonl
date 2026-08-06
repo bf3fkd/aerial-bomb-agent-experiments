@@ -1,0 +1,396 @@
+{"description": "", "name": "adaptive timing", "node_id": "capability:adaptive-timing", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "adverse environment", "node_id": "capability:adverse-environment", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "adverse environment effect", "node_id": "capability:adverse-environment-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "area effect", "node_id": "capability:area-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "armored target", "node_id": "capability:armored-target", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "autonomous navigation", "node_id": "capability:autonomous-navigation", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "basic control", "node_id": "capability:basic-control", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "closed loop", "node_id": "capability:closed-loop", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "compact", "node_id": "capability:compact", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "compact power", "node_id": "capability:compact-power", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "controlled effect", "node_id": "capability:controlled-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "controlled effect platform", "node_id": "capability:controlled-effect-platform", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "controlled nonfragmenting effect", "node_id": "capability:controlled-nonfragmenting-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "controlled timing", "node_id": "capability:controlled-timing", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "convoy", "node_id": "capability:convoy", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "cost balanced", "node_id": "capability:cost-balanced", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "cost efficient", "node_id": "capability:cost-efficient", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "delayed action", "node_id": "capability:delayed-action", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "enclosed area effect", "node_id": "capability:enclosed-area-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "external designation", "node_id": "capability:external-designation", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "fixed target", "node_id": "capability:fixed-target", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "fixed target precision", "node_id": "capability:fixed-target-precision", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "focused effect", "node_id": "capability:focused-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "fragmentation", "node_id": "capability:fragmentation", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "general purpose", "node_id": "capability:general-purpose", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "hard target", "node_id": "capability:hard-target", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "hard target support", "node_id": "capability:hard-target-support", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "heavy payload", "node_id": "capability:heavy-payload", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "heavy payload support", "node_id": "capability:heavy-payload-support", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "high authority control", "node_id": "capability:high-authority-control", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "high capacity power", "node_id": "capability:high-capacity-power", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "high quantity", "node_id": "capability:high-quantity", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "high reliability", "node_id": "capability:high-reliability", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "impact delay", "node_id": "capability:impact-delay", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "inflight update", "node_id": "capability:inflight-update", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "infrastructure disruption", "node_id": "capability:infrastructure-disruption", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "integrated guidance", "node_id": "capability:integrated-guidance", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "light armored target", "node_id": "capability:light-armored-target", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "lightweight", "node_id": "capability:lightweight", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "long range control", "node_id": "capability:long-range-control", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "long range platform", "node_id": "capability:long-range-platform", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "long range support", "node_id": "capability:long-range-support", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "low cost", "node_id": "capability:low-cost", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "low visibility", "node_id": "capability:low-visibility", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "medium payload", "node_id": "capability:medium-payload", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "mobile armored target", "node_id": "capability:mobile-armored-target", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "mobile soft target", "node_id": "capability:mobile-soft-target", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "mobile target control", "node_id": "capability:mobile-target-control", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "mobile target engagement", "node_id": "capability:mobile-target-engagement", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "modular", "node_id": "capability:modular", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "multi mode", "node_id": "capability:multi-mode", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "penetration effect", "node_id": "capability:penetration-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "precision control", "node_id": "capability:precision-control", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "precision effect", "node_id": "capability:precision-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "precision guidance", "node_id": "capability:precision-guidance", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "precision platform", "node_id": "capability:precision-platform", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "precision sensing", "node_id": "capability:precision-sensing", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "programmable timing", "node_id": "capability:programmable-timing", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "proximity", "node_id": "capability:proximity", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "reduced signature", "node_id": "capability:reduced-signature", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "reinforced structure", "node_id": "capability:reinforced-structure", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "reinforced target", "node_id": "capability:reinforced-target", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "reliable", "node_id": "capability:reliable", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "robust control", "node_id": "capability:robust-control", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "seeker only", "node_id": "capability:seeker-only", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "sensor assisted", "node_id": "capability:sensor-assisted", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "simple impact", "node_id": "capability:simple-impact", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "simple stabilization", "node_id": "capability:simple-stabilization", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "smart fuze", "node_id": "capability:smart-fuze", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "soft target", "node_id": "capability:soft-target", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "specialized effect", "node_id": "capability:specialized-effect", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "standard carriage", "node_id": "capability:standard-carriage", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "standard power", "node_id": "capability:standard-power", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "standoff", "node_id": "capability:standoff", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "", "name": "thermal target sensing", "node_id": "capability:thermal-target-sensing", "node_type": "Capability", "provenance_type": "derived"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Autonomous guidance-control link", "node_id": "interface:CTRL-AUTONOMOUS-LINK", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Updated guidance-control link", "node_id": "interface:CTRL-DATALINK-LINK", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Paper-specified link required by SCS-ACT-ELEC and exclusively provided by GDS-COMP-MAIN in this reconstruction.", "name": "Guidance-to-control command link", "node_id": "interface:CTRL-GUIDE-LINK", "node_type": "Interface", "provenance_type": "paper_exact"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Basic guidance-control link", "node_id": "interface:CTRL-SIMPLE-LINK", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "External update link", "node_id": "interface:EXTERNAL-DATALINK", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "External designation input", "node_id": "interface:EXTERNAL-DESIGNATION", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "A reconstructed service used to represent the paper's missing-computer validity failure.", "name": "Guidance computation service", "node_id": "interface:GUIDANCE-COMPUTE-SERVICE", "node_type": "Interface", "provenance_type": "inferred"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Heavy payload mount", "node_id": "interface:MOUNT-HEAVY", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Light payload mount", "node_id": "interface:MOUNT-LIGHT", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Medium payload mount", "node_id": "interface:MOUNT-MEDIUM", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Extended-range support interface", "node_id": "interface:PROP-LONG", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Fuze power supply", "node_id": "interface:PWR-FUZE", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "High-capacity power supply", "node_id": "interface:PWR-HIGH", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Low-power supply", "node_id": "interface:PWR-LOW", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Standard power supply", "node_id": "interface:PWR-STANDARD", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "Concept-level interface introduced for deterministic benchmark validation.", "name": "Target-sensing data output", "node_id": "interface:SENSOR-TRACK-DATA", "node_type": "Interface", "provenance_type": "synthetic"}
+{"description": "", "name": "adaptive effect", "node_id": "mission:adaptive-effect", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "adverse environment", "node_id": "mission:adverse-environment", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "anti armor", "node_id": "mission:anti-armor", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "anti convoy", "node_id": "mission:anti-convoy", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "area effect", "node_id": "mission:area-effect", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "contested environment", "node_id": "mission:contested-environment", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "controlled effect", "node_id": "mission:controlled-effect", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "dispersed target", "node_id": "mission:dispersed-target", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "fixed hard target", "node_id": "mission:fixed-hard-target", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "fixed target", "node_id": "mission:fixed-target", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "fixed target effect", "node_id": "mission:fixed-target-effect", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "general effect", "node_id": "mission:general-effect", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "general purpose", "node_id": "mission:general-purpose", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "hard target penetration", "node_id": "mission:hard-target-penetration", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "infrastructure disruption", "node_id": "mission:infrastructure-disruption", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "limited load", "node_id": "mission:limited-load", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "mobile target", "node_id": "mission:mobile-target", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "precision", "node_id": "mission:precision", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "precision effect", "node_id": "mission:precision-effect", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "precision target", "node_id": "mission:precision-target", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "standoff", "node_id": "mission:standoff", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "standoff fixed", "node_id": "mission:standoff-fixed", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "", "name": "standoff mobile", "node_id": "mission:standoff-mobile", "node_type": "MissionConcept", "provenance_type": "derived"}
+{"description": "A reinforced heavy-class body for concept studies involving demanding structural and environmental constraints.", "name": "Reinforced heavy body", "node_id": "module:BBS-1000-STRUCT", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A compact light-class body emphasizing limited platform load, high-quantity carriage, and controlled conceptual payload capacity.", "name": "Compact lightweight body", "node_id": "module:BBS-250-COMP", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A standard medium-class body intended for cost-aware, repeatable conceptual configurations and conventional carriage constraints.", "name": "Standard aerodynamic body", "node_id": "module:BBS-500-AERO", "node_type": "Component", "provenance_type": "paper_exact"}
+{"description": "A medium-class concept body emphasizing reduced observability and precise employment under contested sensing conditions.", "name": "Reduced-signature precision body", "node_id": "module:BBS-500-STEALTH", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A modular medium-heavy body supporting extended-range conceptual configurations and multiple payload classes.", "name": "Modular extended-range body", "node_id": "module:BBS-750-MOD", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A reconstructed fuze concept centered on deterministic delayed action for protected fixed-target scenarios.", "name": "Programmable delay fuze", "node_id": "module:FZE-DELAY-PROG", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "An electronic concept fuze supporting controlled impact or delayed action with a straightforward validated interface.", "name": "Electronic impact/delay fuze", "node_id": "module:FZE-ELEC-ID", "node_type": "Component", "provenance_type": "paper_exact"}
+{"description": "A flexible multimode concept fuze with broader scenario adaptability but higher integration complexity.", "name": "Electronic multimode fuze", "node_id": "module:FZE-ELEC-MULTI", "node_type": "Component", "provenance_type": "paper_exact"}
+{"description": "A simple impact-based concept emphasizing low cost, deterministic behavior, and environmental robustness.", "name": "Simple high-reliability impact fuze", "node_id": "module:FZE-IMPACT-SAFE", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A sensor-assisted concept fuze intended for area-effect tasks involving dispersed targets.", "name": "Proximity-sensing fuze", "node_id": "module:FZE-PROX-SENSOR", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "An integrated guidance-computing concept that closes the sensing-to-control chain and provides the paper-specified control interface.", "name": "Main guidance computer", "node_id": "module:GDS-COMP-MAIN", "node_type": "GuidanceSystem", "provenance_type": "paper_exact"}
+{"description": "An integrated long-range guidance concept that accepts external updates and provides a high-authority control link.", "name": "Terminal-update guidance unit", "node_id": "module:GDS-DATALINK-TERM", "node_type": "GuidanceSystem", "provenance_type": "synthetic"}
+{"description": "An integrated autonomous navigation concept for fixed-target precision and reliable operation without continuous external updates.", "name": "Integrated autonomous navigation unit", "node_id": "module:GDS-NAV-INS", "node_type": "GuidanceSystem", "provenance_type": "synthetic"}
+{"description": "A high-relevance sensing component for mobile targets that remains an incomplete standalone guidance-chain choice without computing support.", "name": "Imaging infrared seeker", "node_id": "module:GDS-SEEK-IIR", "node_type": "GuidanceSystem", "provenance_type": "paper_exact"}
+{"description": "A precision sensing concept derived from the paper's laser-seeker mapping example; it requires external designation and computing support.", "name": "Semiactive laser seeker", "node_id": "module:GDS-SEEK-LASER", "node_type": "GuidanceSystem", "provenance_type": "inferred"}
+{"description": "An integrated all-weather concept providing low-visibility target sensing and a simple compatible control output.", "name": "Integrated radar-guidance unit", "node_id": "module:GDS-SEEK-RADAR", "node_type": "GuidanceSystem", "provenance_type": "synthetic"}
+{"description": "A lightweight concept power unit for compact platforms and limited-load scenarios.", "name": "Compact low-cost power unit", "node_id": "module:PPS-BATT-COMPACT", "node_type": "PropulsionSystem", "provenance_type": "synthetic"}
+{"description": "A standard reliable power module supporting common electronic subsystems in the reconstructed conceptual library.", "name": "Thermal battery", "node_id": "module:PPS-BATT-TH", "node_type": "PropulsionSystem", "provenance_type": "paper_exact"}
+{"description": "A specialized concept module providing high-capacity electrical support and extended-range system support.", "name": "Extended-range power/boost unit", "node_id": "module:PPS-BOOST-LONG", "node_type": "PropulsionSystem", "provenance_type": "synthetic"}
+{"description": "A high-capacity concept power source supporting demanding guidance and control combinations under adverse conditions.", "name": "High-capacity power unit", "node_id": "module:PPS-POWER-HC", "node_type": "PropulsionSystem", "provenance_type": "synthetic"}
+{"description": "An active electronic actuator concept for closed-loop control and mobile-target engagement.", "name": "Electronic actuator", "node_id": "module:SCS-ACT-ELEC", "node_type": "Component", "provenance_type": "paper_exact"}
+{"description": "A robust active-control concept for high-reliability operation under demanding environmental constraints.", "name": "Environmentally robust actuator", "node_id": "module:SCS-ACT-ROBUST", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A simple passive stabilization concept emphasizing reliability, low cost, and low integration burden.", "name": "Passive stabilization unit", "node_id": "module:SCS-CTRL-PASSIVE", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A cost-aware controlled-surface concept providing basic active maneuvering when paired with a compatible guidance source.", "name": "Economical control-surface unit", "node_id": "module:SCS-FIN-ECON", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A high-authority concept control unit intended for extended-range and dynamically updated guidance paths.", "name": "High-performance control-surface unit", "node_id": "module:SCS-FIN-HIGH", "node_type": "Component", "provenance_type": "synthetic"}
+{"description": "A focused-effect module for concept studies requiring concentrated effect against protected or armored targets.", "name": "Focused-effect payload", "node_id": "module:WHD-EFP-500", "node_type": "Warhead", "provenance_type": "paper_exact"}
+{"description": "A cost-aware area-effect module intended for conceptual engagement of dispersed or mobile soft targets.", "name": "Prefragmented payload", "node_id": "module:WHD-FRG-500", "node_type": "Warhead", "provenance_type": "paper_exact"}
+{"description": "A specialized concept module for infrastructure-disruption tasks where broad structural damage is not the only selection criterion.", "name": "Infrastructure-disruption payload", "node_id": "module:WHD-GRAP-500", "node_type": "Warhead", "provenance_type": "paper_exact"}
+{"description": "A general-purpose effect module for broad conceptual coverage against non-hardened fixed or dispersed targets.", "name": "General high-effect payload", "node_id": "module:WHD-HE-500", "node_type": "Warhead", "provenance_type": "paper_exact"}
+{"description": "A reconstructed focused-effect module representing the shaped-charge community discussed in the multigranularity-summary case study.", "name": "Shaped-charge penetration payload", "node_id": "module:WHD-SC-500", "node_type": "Warhead", "provenance_type": "inferred"}
+{"description": "A lightweight focused-effect concept module intended for constrained platforms and controlled-effect tasks.", "name": "Lightweight focused-effect submodule", "node_id": "module:WHD-SUB-AP", "node_type": "Warhead", "provenance_type": "paper_exact"}
+{"description": "A lightweight concept module emphasizing focused effect against mobile armored targets.", "name": "Mobile armored-target submodule", "node_id": "module:WHD-SUB-AT", "node_type": "Warhead", "provenance_type": "paper_exact"}
+{"description": "A concept module emphasizing effect within enclosed or spatially constrained fixed-target environments.", "name": "Enclosed-area effect payload", "node_id": "module:WHD-THB-500", "node_type": "Warhead", "provenance_type": "paper_exact"}
+{"description": "4", "name": "cost score", "node_id": "parameter:BBS-1000-STRUCT:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:BBS-1000-STRUCT:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:BBS-1000-STRUCT:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "heavy", "name": "mass class", "node_id": "parameter:BBS-1000-STRUCT:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:BBS-1000-STRUCT:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:BBS-1000-STRUCT:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:BBS-1000-STRUCT:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "cost score", "node_id": "parameter:BBS-250-COMP:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:BBS-250-COMP:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:BBS-250-COMP:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:BBS-250-COMP:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:BBS-250-COMP:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:BBS-250-COMP:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:BBS-250-COMP:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "cost score", "node_id": "parameter:BBS-500-AERO:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:BBS-500-AERO:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:BBS-500-AERO:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:BBS-500-AERO:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:BBS-500-AERO:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:BBS-500-AERO:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:BBS-500-AERO:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "4", "name": "cost score", "node_id": "parameter:BBS-500-STEALTH:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:BBS-500-STEALTH:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:BBS-500-STEALTH:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:BBS-500-STEALTH:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:BBS-500-STEALTH:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:BBS-500-STEALTH:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:BBS-500-STEALTH:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:BBS-750-MOD:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:BBS-750-MOD:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:BBS-750-MOD:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "heavy", "name": "mass class", "node_id": "parameter:BBS-750-MOD:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "production level", "node_id": "parameter:BBS-750-MOD:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "long", "name": "range class", "node_id": "parameter:BBS-750-MOD:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:BBS-750-MOD:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:FZE-DELAY-PROG:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:FZE-DELAY-PROG:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:FZE-DELAY-PROG:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:FZE-DELAY-PROG:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "production level", "node_id": "parameter:FZE-DELAY-PROG:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:FZE-DELAY-PROG:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:FZE-DELAY-PROG:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "cost score", "node_id": "parameter:FZE-ELEC-ID:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:FZE-ELEC-ID:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:FZE-ELEC-ID:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:FZE-ELEC-ID:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:FZE-ELEC-ID:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:FZE-ELEC-ID:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:FZE-ELEC-ID:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "4", "name": "cost score", "node_id": "parameter:FZE-ELEC-MULTI:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:FZE-ELEC-MULTI:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:FZE-ELEC-MULTI:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:FZE-ELEC-MULTI:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:FZE-ELEC-MULTI:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:FZE-ELEC-MULTI:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:FZE-ELEC-MULTI:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "cost score", "node_id": "parameter:FZE-IMPACT-SAFE:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "effect control level", "node_id": "parameter:FZE-IMPACT-SAFE:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:FZE-IMPACT-SAFE:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:FZE-IMPACT-SAFE:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:FZE-IMPACT-SAFE:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:FZE-IMPACT-SAFE:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:FZE-IMPACT-SAFE:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:FZE-PROX-SENSOR:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:FZE-PROX-SENSOR:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:FZE-PROX-SENSOR:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:FZE-PROX-SENSOR:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "production level", "node_id": "parameter:FZE-PROX-SENSOR:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:FZE-PROX-SENSOR:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:FZE-PROX-SENSOR:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:GDS-COMP-MAIN:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:GDS-COMP-MAIN:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:GDS-COMP-MAIN:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:GDS-COMP-MAIN:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "production level", "node_id": "parameter:GDS-COMP-MAIN:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:GDS-COMP-MAIN:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:GDS-COMP-MAIN:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "5", "name": "cost score", "node_id": "parameter:GDS-DATALINK-TERM:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:GDS-DATALINK-TERM:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:GDS-DATALINK-TERM:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:GDS-DATALINK-TERM:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:GDS-DATALINK-TERM:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "long", "name": "range class", "node_id": "parameter:GDS-DATALINK-TERM:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:GDS-DATALINK-TERM:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:GDS-NAV-INS:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:GDS-NAV-INS:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:GDS-NAV-INS:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:GDS-NAV-INS:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "production level", "node_id": "parameter:GDS-NAV-INS:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:GDS-NAV-INS:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:GDS-NAV-INS:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "4", "name": "cost score", "node_id": "parameter:GDS-SEEK-IIR:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:GDS-SEEK-IIR:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:GDS-SEEK-IIR:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:GDS-SEEK-IIR:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:GDS-SEEK-IIR:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:GDS-SEEK-IIR:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:GDS-SEEK-IIR:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:GDS-SEEK-LASER:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:GDS-SEEK-LASER:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:GDS-SEEK-LASER:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:GDS-SEEK-LASER:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:GDS-SEEK-LASER:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:GDS-SEEK-LASER:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:GDS-SEEK-LASER:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "5", "name": "cost score", "node_id": "parameter:GDS-SEEK-RADAR:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:GDS-SEEK-RADAR:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:GDS-SEEK-RADAR:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:GDS-SEEK-RADAR:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:GDS-SEEK-RADAR:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:GDS-SEEK-RADAR:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:GDS-SEEK-RADAR:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "cost score", "node_id": "parameter:PPS-BATT-COMPACT:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:PPS-BATT-COMPACT:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:PPS-BATT-COMPACT:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:PPS-BATT-COMPACT:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:PPS-BATT-COMPACT:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:PPS-BATT-COMPACT:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:PPS-BATT-COMPACT:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "cost score", "node_id": "parameter:PPS-BATT-TH:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:PPS-BATT-TH:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:PPS-BATT-TH:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:PPS-BATT-TH:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:PPS-BATT-TH:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:PPS-BATT-TH:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:PPS-BATT-TH:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "5", "name": "cost score", "node_id": "parameter:PPS-BOOST-LONG:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:PPS-BOOST-LONG:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:PPS-BOOST-LONG:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "heavy", "name": "mass class", "node_id": "parameter:PPS-BOOST-LONG:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:PPS-BOOST-LONG:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "long", "name": "range class", "node_id": "parameter:PPS-BOOST-LONG:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:PPS-BOOST-LONG:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "4", "name": "cost score", "node_id": "parameter:PPS-POWER-HC:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:PPS-POWER-HC:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:PPS-POWER-HC:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:PPS-POWER-HC:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:PPS-POWER-HC:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:PPS-POWER-HC:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:PPS-POWER-HC:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:SCS-ACT-ELEC:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:SCS-ACT-ELEC:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:SCS-ACT-ELEC:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:SCS-ACT-ELEC:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "production level", "node_id": "parameter:SCS-ACT-ELEC:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:SCS-ACT-ELEC:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:SCS-ACT-ELEC:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "4", "name": "cost score", "node_id": "parameter:SCS-ACT-ROBUST:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:SCS-ACT-ROBUST:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:SCS-ACT-ROBUST:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:SCS-ACT-ROBUST:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:SCS-ACT-ROBUST:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:SCS-ACT-ROBUST:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:SCS-ACT-ROBUST:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "cost score", "node_id": "parameter:SCS-CTRL-PASSIVE:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "effect control level", "node_id": "parameter:SCS-CTRL-PASSIVE:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:SCS-CTRL-PASSIVE:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:SCS-CTRL-PASSIVE:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:SCS-CTRL-PASSIVE:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:SCS-CTRL-PASSIVE:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:SCS-CTRL-PASSIVE:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "cost score", "node_id": "parameter:SCS-FIN-ECON:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:SCS-FIN-ECON:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:SCS-FIN-ECON:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:SCS-FIN-ECON:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:SCS-FIN-ECON:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "range class", "node_id": "parameter:SCS-FIN-ECON:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:SCS-FIN-ECON:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "4", "name": "cost score", "node_id": "parameter:SCS-FIN-HIGH:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:SCS-FIN-HIGH:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:SCS-FIN-HIGH:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:SCS-FIN-HIGH:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:SCS-FIN-HIGH:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "long", "name": "range class", "node_id": "parameter:SCS-FIN-HIGH:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:SCS-FIN-HIGH:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "4", "name": "cost score", "node_id": "parameter:WHD-EFP-500:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:WHD-EFP-500:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:WHD-EFP-500:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:WHD-EFP-500:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:WHD-EFP-500:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:WHD-EFP-500:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:WHD-EFP-500:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "cost score", "node_id": "parameter:WHD-FRG-500:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "effect control level", "node_id": "parameter:WHD-FRG-500:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:WHD-FRG-500:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:WHD-FRG-500:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:WHD-FRG-500:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:WHD-FRG-500:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:WHD-FRG-500:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:WHD-GRAP-500:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "effect control level", "node_id": "parameter:WHD-GRAP-500:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:WHD-GRAP-500:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:WHD-GRAP-500:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:WHD-GRAP-500:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:WHD-GRAP-500:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:WHD-GRAP-500:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "cost score", "node_id": "parameter:WHD-HE-500:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "effect control level", "node_id": "parameter:WHD-HE-500:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:WHD-HE-500:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:WHD-HE-500:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "production level", "node_id": "parameter:WHD-HE-500:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:WHD-HE-500:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:WHD-HE-500:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "5", "name": "cost score", "node_id": "parameter:WHD-SC-500:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:WHD-SC-500:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:WHD-SC-500:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "heavy", "name": "mass class", "node_id": "parameter:WHD-SC-500:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:WHD-SC-500:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:WHD-SC-500:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:WHD-SC-500:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:WHD-SUB-AP:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:WHD-SUB-AP:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:WHD-SUB-AP:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:WHD-SUB-AP:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "production level", "node_id": "parameter:WHD-SUB-AP:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:WHD-SUB-AP:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:WHD-SUB-AP:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "4", "name": "cost score", "node_id": "parameter:WHD-SUB-AT:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "effect control level", "node_id": "parameter:WHD-SUB-AT:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "environment level", "node_id": "parameter:WHD-SUB-AT:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "light", "name": "mass class", "node_id": "parameter:WHD-SUB-AT:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:WHD-SUB-AT:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:WHD-SUB-AT:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "2", "name": "reliability level", "node_id": "parameter:WHD-SUB-AT:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "cost score", "node_id": "parameter:WHD-THB-500:cost-score", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "effect control level", "node_id": "parameter:WHD-THB-500:effect-control-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "environment level", "node_id": "parameter:WHD-THB-500:environment-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "medium", "name": "mass class", "node_id": "parameter:WHD-THB-500:mass-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "1", "name": "production level", "node_id": "parameter:WHD-THB-500:production-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "short", "name": "range class", "node_id": "parameter:WHD-THB-500:range-class", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "3", "name": "reliability level", "node_id": "parameter:WHD-THB-500:reliability-level", "node_type": "PerformanceParameter", "provenance_type": "derived"}
+{"description": "Benchmark root node.", "name": "Aerial bomb conceptual platform", "node_id": "platform:aerial-bomb-concept", "node_type": "WeaponPlatform", "provenance_type": "derived"}
+{"description": "", "name": "Bomb Body", "node_id": "subsystem:bomb_body", "node_type": "Subsystem", "provenance_type": "derived"}
+{"description": "", "name": "Fuze", "node_id": "subsystem:fuze", "node_type": "Subsystem", "provenance_type": "derived"}
+{"description": "", "name": "Guidance", "node_id": "subsystem:guidance", "node_type": "Subsystem", "provenance_type": "derived"}
+{"description": "", "name": "Power Propulsion", "node_id": "subsystem:power_propulsion", "node_type": "Subsystem", "provenance_type": "derived"}
+{"description": "", "name": "Stabilization Control", "node_id": "subsystem:stabilization_control", "node_type": "Subsystem", "provenance_type": "derived"}
+{"description": "", "name": "Warhead", "node_id": "subsystem:warhead", "node_type": "Subsystem", "provenance_type": "derived"}
+{"description": "", "name": "armored", "node_id": "target:armored", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "dispersed soft", "node_id": "target:dispersed-soft", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "enclosed fixed", "node_id": "target:enclosed-fixed", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "infrastructure", "node_id": "target:infrastructure", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "light armored", "node_id": "target:light-armored", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "mobile armored", "node_id": "target:mobile-armored", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "mobile soft", "node_id": "target:mobile-soft", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "protected fixed", "node_id": "target:protected-fixed", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "protected point", "node_id": "target:protected-point", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "reinforced fixed", "node_id": "target:reinforced-fixed", "node_type": "TargetType", "provenance_type": "derived"}
+{"description": "", "name": "soft fixed", "node_id": "target:soft-fixed", "node_type": "TargetType", "provenance_type": "derived"}

@@ -1,0 +1,56 @@
+{
+  "$id": "gold-annotation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "annotation_status": {
+      "type": "string"
+    },
+    "distractor_module_ids_by_slot": {
+      "type": "object"
+    },
+    "evaluation_spec": {
+      "type": "object"
+    },
+    "preferred_solution": {
+      "type": "object"
+    },
+    "preferred_solution_validation": {
+      "type": "object"
+    },
+    "relevant_module_ids_by_slot": {
+      "type": "object"
+    },
+    "representative_valid_solutions": {
+      "type": "array"
+    },
+    "ruleset_id": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "valid_solution_count": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "task_id",
+    "split",
+    "preferred_solution",
+    "evaluation_spec",
+    "distractor_module_ids_by_slot",
+    "valid_solution_count",
+    "relevant_module_ids_by_slot",
+    "preferred_solution_validation"
+  ],
+  "title": "Deterministically generated gold annotation",
+  "type": "object"
+}

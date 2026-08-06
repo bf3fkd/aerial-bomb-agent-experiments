@@ -1,0 +1,258 @@
+[
+  {
+    "description": "Paper-specified link required by SCS-ACT-ELEC and exclusively provided by GDS-COMP-MAIN in this reconstruction.",
+    "interface_id": "CTRL-GUIDE-LINK",
+    "kind": "control",
+    "name": "Guidance-to-control command link",
+    "provenance": [
+      {
+        "confidence": 1.0,
+        "field": "interface_id and compatibility",
+        "note": "The paper explicitly states the provider and consumer.",
+        "review_status": "paper_verified",
+        "source_ref": "Section 6.4.3 and Table 2",
+        "source_type": "paper_exact"
+      }
+    ]
+  },
+  {
+    "description": "A reconstructed service used to represent the paper's missing-computer validity failure.",
+    "interface_id": "GUIDANCE-COMPUTE-SERVICE",
+    "kind": "logical_service",
+    "name": "Guidance computation service",
+    "provenance": [
+      {
+        "confidence": 0.8,
+        "field": "record",
+        "note": "Logical abstraction inferred from the qualitative case study.",
+        "review_status": "pending_author_review",
+        "source_ref": "Section 6.4.3 explanation of the disconnected seeker/control loop",
+        "source_type": "inferred"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "MOUNT-LIGHT",
+    "kind": "mechanical_abstract",
+    "name": "Light payload mount",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "MOUNT-MEDIUM",
+    "kind": "mechanical_abstract",
+    "name": "Medium payload mount",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "MOUNT-HEAVY",
+    "kind": "mechanical_abstract",
+    "name": "Heavy payload mount",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "PWR-LOW",
+    "kind": "power_abstract",
+    "name": "Low-power supply",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "PWR-STANDARD",
+    "kind": "power_abstract",
+    "name": "Standard power supply",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "PWR-HIGH",
+    "kind": "power_abstract",
+    "name": "High-capacity power supply",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "PWR-FUZE",
+    "kind": "power_abstract",
+    "name": "Fuze power supply",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "CTRL-AUTONOMOUS-LINK",
+    "kind": "control",
+    "name": "Autonomous guidance-control link",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "CTRL-SIMPLE-LINK",
+    "kind": "control",
+    "name": "Basic guidance-control link",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "CTRL-DATALINK-LINK",
+    "kind": "control",
+    "name": "Updated guidance-control link",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "SENSOR-TRACK-DATA",
+    "kind": "data",
+    "name": "Target-sensing data output",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "EXTERNAL-DESIGNATION",
+    "kind": "external",
+    "name": "External designation input",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "EXTERNAL-DATALINK",
+    "kind": "external",
+    "name": "External update link",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  },
+  {
+    "description": "Concept-level interface introduced for deterministic benchmark validation.",
+    "interface_id": "PROP-LONG",
+    "kind": "propulsion_abstract",
+    "name": "Extended-range support interface",
+    "provenance": [
+      {
+        "confidence": 0.55,
+        "field": "record",
+        "note": "Synthetic compatibility abstraction; author review is required.",
+        "review_status": "pending_author_review",
+        "source_ref": "Controlled reconstruction",
+        "source_type": "synthetic"
+      }
+    ]
+  }
+]

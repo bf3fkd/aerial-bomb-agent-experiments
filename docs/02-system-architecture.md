@@ -19,25 +19,80 @@ MethodRegistry ──> DesignMethod.prepare(...)
         └── FullHierarchicalMethod
         │
         ▼
-EvaluatorSuite ──> Metrics + ValidationReport + RunTrace
+EvaluatorSuite.evaluate(DesignResult, EvaluationDatasetView)
+        │
+        └──> EvaluationReport（不反馈给 DesignMethod）
 ```
 
-## 2. 方法接口草案
+## 2. 方法接口 v1
+
+公共 Python 契约位于 `aerial_bomb_agent.contracts`。v1 采用严格字段、禁止额外字段并禁止模型字段重新赋值；后续优先通过新增可选字段保持兼容。
 
 ```python
 class DesignMethod(Protocol):
     method_id: str
 
-    def prepare(self, dataset: DatasetSnapshot) -> ArtifactRef:
-        """生成本方法需要的离线产物；无需索引的方法返回 no-op 产物。"""
+    def prepare(
+        self,
+        dataset: MethodDatasetView,
+        config: RunConfig,
+    ) -> PreparedArtifact: ...
 
     def solve(
         self,
         request: DesignRequest,
+        artifact: PreparedArtifact,
         config: RunConfig,
-    ) -> DesignResult:
-        """完成一次端到端方案生成。"""
+        trace: TraceSink,
+    ) -> CandidateSolution: ...
 ```
+
+关键边界：
+
+- 方法只返回候选方案，不自行计算评价结果；
+- `ExperimentRunner` 负责将候选方案、运行状态、证据和用量包装为 `DesignResult`；
+- `EvaluatorSuite` 独立读取 Gold 并评分，评价反馈不回流到 baseline；
+- `MethodDatasetView` 只暴露模块和检索文档，不提供 Gold；
+- 无需索引的方法仍返回一个可追溯的 no-op `PreparedArtifact`。
+
+### 2.1 数据访问边界
+
+```text
+FileDatasetRepository
+├── get_request / iter_requests ──> DesignRequest
+├── method_view ──> MethodDatasetView
+│   ├── iter_modules
+│   └── iter_retrieval_documents
+└── evaluation_view ──> EvaluationDatasetView
+    ├── iter_modules
+    ├── iter_gold_annotations / get_gold
+    └── validation_rules
+```
+
+方法实现只能接收 `MethodDatasetView`，其中没有 Gold、验证规则或数据目录路径。评价器由运行器单独获得 `EvaluationDatasetView`。两个视图共享由 `SHA256SUMS` 内容计算出的快照哈希，以便确认输入数据与判题数据属于同一发布版本。
+
+文件仓库在加载时保存 JSON 文本快照，迭代时返回新解析的记录，防止某次方法运行修改后污染后续运行。该边界用于防止实验代码误用 Gold，不替代操作系统级安全沙箱。
+
+### 2.2 单任务运行流程
+
+```text
+ExperimentRunner.run_task
+├── 校验 method / dataset version / dataset hash
+├── 从仓库读取 DesignRequest
+├── DesignMethod.prepare(MethodDatasetView)
+├── DesignMethod.solve(..., TraceSink)
+└── DesignResult + 独立 TraceEvent 序列
+```
+
+`InMemoryTraceSink` 为每个 `run_id` 自动分配从 0 开始的连续序号，因此 Runner 和方法实现不需要共享计数器。`trace_level=none` 时 Runner 向方法传入空 Trace sink。
+
+当前 Runner 能区分 `success`、`invalid_output`、`method_error` 和显式抛出的 `timeout`。`timeout_seconds` 的真实中断能力由后续模型 Provider 或工作流执行层实现；本阶段不会创建后台线程强制终止方法。
+
+### 2.3 方法注册与 Trace 持久化
+
+`MethodRegistry` 只接受显式注册的 `DesignMethod`，按稳定 `method_id` 获取方法，并拒绝重复 ID。它不扫描 Python 模块，也不自动加载插件，因此正式实验的方法集合可以从配置精确重建。
+
+`JSONLTraceSink` 每行追加一个完整 `TraceEvent`，以 `run_id` 独立分配连续序号。重新打开文件时会验证历史记录并从下一个序号继续；损坏 JSON 或序号缺口会直接报错。当前使用进程内锁保护同一个 sink 实例，不支持多个进程同时写同一文件。
 
 ## 3. 公共输入草案
 
@@ -46,46 +101,53 @@ DesignRequest
 ├── task_id
 ├── requirement_text
 ├── explicit_constraints[]
-├── expected_subsystem_slots[]（仅在实验协议允许时提供）
+├── required_slots[]
+├── language
 └── metadata
 
 RunConfig
 ├── run_id
 ├── method_id
 ├── dataset_version
+├── dataset_hash
 ├── prompt_version
-├── model_config
-├── retrieval_config
+├── model_provider / model_name
+├── temperature / max_output_tokens
 ├── random_seed
-└── trace_level
+├── timeout_seconds / max_retries
+├── trace_level
+└── method_params
 ```
 
-## 4. 公共输出草案
+`method_params` 承载检索 Top-K 等方法专属参数，避免 Flat RAG、GraphRAG 和层次推理的配置污染公共字段。
+
+## 4. 公共输出 v1
 
 ```text
+CandidateSolution
+├── modules[]
+│   ├── subsystem_slot
+│   ├── module_id
+│   ├── module_name（可选）
+│   └── rationale
+└── overall_rationale
+
 DesignResult
 ├── run_id
 ├── task_id
 ├── method_id
 ├── status
-├── requirement_spec
-├── solution
-│   ├── modules[]
-│   │   ├── subsystem_slot
-│   │   ├── module_id
-│   │   ├── module_name
-│   │   └── rationale
-│   └── overall_rationale
+├── solution（CandidateSolution，可选）
 ├── evidence_refs[]
-├── requirement_validation
-├── engineering_validation
-├── trace_ref
-└── usage
+├── usage
     ├── latency_ms
     ├── input_tokens
     ├── output_tokens
     └── llm_call_count
+└── error_message（失败时必需）
 ```
+
+`status` 的首版取值为：`success`、`invalid_output`、`unknown_module`、`model_error`、`method_error` 和 `timeout`。评价指标与验证报告不属于 `DesignResult`，由后续评价契约单独定义。
 
 ## 5. 层次推理状态
 
@@ -120,7 +182,7 @@ EvaluatorContext
 
 ## 6. Trace 与业务输出分离
 
-`DesignResult` 只承载跨方法可比较的数据。以下内容进入 `RunTrace`：
+`DesignResult` 只承载跨方法可比较的生成结果。`TraceEvent` 通过 `TraceSink` 逐条写入；以下内容进入 `RunTrace`：
 
 - 完整 Prompt 和模型原始响应；
 - 检索候选、相似度和排名；
@@ -133,11 +195,11 @@ EvaluatorContext
 
 ## 7. 目录结构候选
 
-正式开始编码时，建议演化为：
+目录随增量逐步演化，不提前创建空目录：
 
 ```text
 src/aerial_bomb_agent/
-├── domain/
+├── contracts.py
 ├── methods/
 ├── retrieval/
 ├── knowledge/
@@ -157,5 +219,4 @@ artifacts/
 runs/
 ```
 
-当前不提前创建空代码目录，待数据 Schema 确认后再初始化。
-
+当前已创建契约、数据、运行时、注册、Trace、确定性规则和评价模块；其余目录在对应能力首次落地时创建。

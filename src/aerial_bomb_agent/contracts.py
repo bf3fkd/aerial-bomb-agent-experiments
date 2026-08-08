@@ -34,6 +34,10 @@ class TraceLevel(StrEnum):
     FULL = "full"
 
 
+class MethodOutputError(ValueError):
+    """Raised when a method cannot turn model output into the public schema."""
+
+
 class DesignRequest(ContractModel):
     task_id: NonEmptyStr
     requirement_text: NonEmptyStr

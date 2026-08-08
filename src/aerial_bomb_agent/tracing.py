@@ -8,7 +8,8 @@ from threading import RLock
 
 from pydantic import ValidationError
 
-from .contracts import TraceEvent
+from .contracts import DesignResult, TraceEvent, TraceSink
+from .evaluation import EvaluationReport
 
 
 class TraceStoreError(RuntimeError):
@@ -38,6 +39,7 @@ class JSONLTraceSink:
 
     def emit(self, event: TraceEvent) -> None:
         with self._lock:
+            # 序号由 Sink 统一分配，Runner 与方法无需共享可变计数器。
             sequence = self._next_sequence[event.run_id]
             stored = event.model_copy(update={"sequence": sequence})
             try:
@@ -94,3 +96,35 @@ class JSONLTraceSink:
                     f"invalid trace event at {self._path}:{line_number}"
                 ) from error
         return tuple(events)
+
+
+def emit_experiment_outcome(
+    trace: TraceSink,
+    result: DesignResult,
+    evaluation: EvaluationReport,
+) -> None:
+    """Append normalized generation and evaluation records to a run trace."""
+
+    identity = (result.run_id, result.task_id, result.method_id)
+    evaluation_identity = (
+        evaluation.run_id,
+        evaluation.task_id,
+        evaluation.method_id,
+    )
+    # 写入前校验三元组，避免把其他任务或方法的评价拼接到当前结果。
+    if identity != evaluation_identity:
+        raise ValueError("result and evaluation identities do not match")
+    trace.emit(
+        TraceEvent(
+            run_id=result.run_id,
+            event_type="run.result",
+            payload={"result": result.model_dump(mode="json")},
+        )
+    )
+    trace.emit(
+        TraceEvent(
+            run_id=result.run_id,
+            event_type="evaluation.completed",
+            payload={"evaluation": evaluation.model_dump(mode="json")},
+        )
+    )

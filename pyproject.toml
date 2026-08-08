@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Reproducible Agent and RAG experiments for conceptual design-solution generation."
 requires-python = ">=3.11"
 dependencies = [
+    "openai==2.53.0",
     "pydantic==2.11.7",
 ]
 

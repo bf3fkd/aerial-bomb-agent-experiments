@@ -38,7 +38,6 @@
 
 Wenqiang Yuan et al., *A Model-Based Systems Engineering- and Large Language Model-Driven Method for Intelligent Generation of Aerial Bomb Design Solution*, Journal of Computing and Information Science in Engineering, 2026, DOI: `10.1115/1.4070795`。
 
-本机论文路径：`/Users/wangkaidi/Desktop/杭电/sci论文accepted/jcise-25-1403.pdf`。
 
 ## 下一步
 

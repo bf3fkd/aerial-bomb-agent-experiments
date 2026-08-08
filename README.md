@@ -1,6 +1,8 @@
 # Aerial Bomb Agent Experiments
 
-面向毕业论文实验的可复现 Agent/RAG 研究工程，用统一接口比较 Full-context CoT、经典 Flat RAG、GraphRAG、层次知识索引、层次推理及完整论文方法。
+本仓库由论文作者之一维护，是论文 *A Model-Based Systems Engineering- and Large Language Model-Driven Method for Intelligent Generation of Aerial Bomb Design Solution*（JCISE，2026，[DOI: 10.1115/1.4070795](https://doi.org/10.1115/1.4070795)）的可复现实验工程与重建研究基准。
+
+项目通过统一接口比较 Full-context CoT、经典 Flat RAG、GraphRAG、层次知识索引、层次推理及完整论文方法，服务于毕业论文实验、方法消融和组内技术交流。
 
 ## 当前状态
 

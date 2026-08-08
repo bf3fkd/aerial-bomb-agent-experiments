@@ -220,3 +220,23 @@ runs/
 ```
 
 当前已创建契约、数据、运行时、注册、Trace、确定性规则和评价模块；其余目录在对应能力首次落地时创建。
+
+## 8. B0 与模型 Provider
+
+```text
+FullContextCoTMethod.prepare
+└── MethodDatasetView.iter_modules() ──> 完整 33 模块 Artifact
+
+FullContextCoTMethod.solve
+├── 版本化 system/user Prompt
+├── LLMProvider.complete(LLMRequest)
+├── DashScopeOpenAIProvider ──> deepseek-r1
+├── CandidateSolution 严格解析
+└── TraceEvent: llm.request / llm.response / llm.error / llm.parse_failed
+```
+
+`LLMProvider` 隔离方法逻辑和具体 SDK，测试使用确定性 Mock，真实适配器通过 `DASHSCOPE_API_KEY` 和百炼 OpenAI 兼容端点调用。密钥只在 Provider 初始化时由进程环境读取，不进入 `RunConfig`、Prompt 或 Trace。
+
+Full Trace 保存完整消息、最终 `content` 和可选 `reasoning_content`；Basic Trace 只保存模型、Prompt 版本、Token 等元数据。Runner 监听标准 `llm.request` 和 `llm.response` 事件，把调用次数及 Token 汇总到 `DesignResult.usage`，但不会把评价结果反馈给 B0。
+
+B0 单任务入口默认采用 300 秒超时和 8192 输出 tokens。`run.started` 保存完整且不含密钥的 `RunConfig`；Runner 结束且独立评价完成后，入口通过 `emit_experiment_outcome` 追加 `run.result` 与 `evaluation.completed`。因此 JSONL 同时保留模型原文、规范化结果和评价结果，但事件顺序仍保证评价发生在生成之后。

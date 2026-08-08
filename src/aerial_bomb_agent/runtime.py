@@ -11,6 +11,7 @@ from .contracts import (
     CandidateSolution,
     DesignMethod,
     DesignResult,
+    MethodOutputError,
     PreparedArtifact,
     RunConfig,
     RunStatus,
@@ -20,6 +21,7 @@ from .contracts import (
     UsageStats,
 )
 from .data import FileDatasetRepository
+from .providers import LLMProviderError
 
 
 class InMemoryTraceSink:
@@ -39,6 +41,42 @@ class InMemoryTraceSink:
 class _NoOpTraceSink:
     def emit(self, event: TraceEvent) -> None:
         return None
+
+
+class _RunTraceSink:
+    """Forwards events while collecting standardized LLM usage fields."""
+
+    def __init__(self, target: TraceSink, run_id: str) -> None:
+        self._target = target
+        self._run_id = run_id
+        self._input_tokens = 0
+        self._output_tokens = 0
+        self._llm_call_count = 0
+
+    def emit(self, event: TraceEvent) -> None:
+        self._target.emit(event)
+        # 用量从标准事件汇总，保持 DesignMethod 的返回契约只包含候选方案。
+        if event.run_id != self._run_id:
+            return
+        if event.event_type == "llm.request":
+            self._llm_call_count += 1
+        elif event.event_type == "llm.response":
+            self._input_tokens += self._token_count(event.payload.get("input_tokens"))
+            self._output_tokens += self._token_count(
+                event.payload.get("output_tokens")
+            )
+
+    def usage(self, latency_ms: int) -> UsageStats:
+        return UsageStats(
+            latency_ms=latency_ms,
+            input_tokens=self._input_tokens,
+            output_tokens=self._output_tokens,
+            llm_call_count=self._llm_call_count,
+        )
+
+    @staticmethod
+    def _token_count(value: JsonValue | None) -> int:
+        return value if isinstance(value, int) and not isinstance(value, bool) else 0
 
 
 class ExperimentRunner:
@@ -66,11 +104,13 @@ class ExperimentRunner:
     ) -> DesignResult:
         self._validate_config(method, config)
         request = self._repository.get_request(task_id)
-        trace: TraceSink = (
+        target_trace: TraceSink = (
             _NoOpTraceSink()
             if config.trace_level is TraceLevel.NONE
             else self._trace_sink
         )
+        # 即使关闭持久 Trace，包装层仍统计本次运行的调用次数和 Token。
+        trace = _RunTraceSink(target_trace, config.run_id)
         started_at = perf_counter()
 
         self._emit(
@@ -81,6 +121,7 @@ class ExperimentRunner:
                 "task_id": request.task_id,
                 "method_id": config.method_id,
                 "dataset_version": config.dataset_version,
+                "config": config.model_dump(mode="json"),
             },
         )
 
@@ -112,9 +153,28 @@ class ExperimentRunner:
 
         try:
             raw_solution = method.solve(request, artifact, config, trace)
+        # 下列异常映射是统一实验状态的一部分，各方法不应自行改写状态语义。
         except TimeoutError as error:
             return self._failure(
                 trace, request.task_id, config, RunStatus.TIMEOUT, error, started_at
+            )
+        except MethodOutputError as error:
+            return self._failure(
+                trace,
+                request.task_id,
+                config,
+                RunStatus.INVALID_OUTPUT,
+                error,
+                started_at,
+            )
+        except LLMProviderError as error:
+            return self._failure(
+                trace,
+                request.task_id,
+                config,
+                RunStatus.MODEL_ERROR,
+                error,
+                started_at,
             )
         except Exception as error:
             return self._failure(
@@ -155,7 +215,7 @@ class ExperimentRunner:
 
     def _failure(
         self,
-        trace: TraceSink,
+        trace: _RunTraceSink,
         task_id: str,
         config: RunConfig,
         status: RunStatus,
@@ -173,7 +233,7 @@ class ExperimentRunner:
 
     def _finish(
         self,
-        trace: TraceSink,
+        trace: _RunTraceSink,
         task_id: str,
         config: RunConfig,
         status: RunStatus,
@@ -188,7 +248,7 @@ class ExperimentRunner:
             method_id=config.method_id,
             status=status,
             solution=solution,
-            usage=UsageStats(latency_ms=latency_ms),
+            usage=trace.usage(latency_ms),
             error_message=error_message,
         )
         payload: dict[str, JsonValue] = {"status": status.value}

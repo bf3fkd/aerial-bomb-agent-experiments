@@ -7,6 +7,7 @@ from .contracts import (
     DesignResult,
     EvidenceRef,
     MethodDatasetView,
+    MethodOutputError,
     ModuleSelection,
     PreparedArtifact,
     RunConfig,
@@ -32,8 +33,18 @@ from .evaluation import (
     SolutionValidityResult,
 )
 from .registry import DuplicateMethodError, MethodRegistry, UnknownMethodError
+from .methods import FullContextCoTMethod
+from .providers import (
+    ChatMessage,
+    DashScopeOpenAIProvider,
+    LLMProvider,
+    LLMProviderError,
+    LLMRequest,
+    LLMResponse,
+    ProviderConfigurationError,
+)
 from .runtime import ExperimentRunner, InMemoryTraceSink
-from .tracing import JSONLTraceSink, TraceStoreError
+from .tracing import JSONLTraceSink, TraceStoreError, emit_experiment_outcome
 
 __all__ = [
     "CandidateSolution",
@@ -53,6 +64,7 @@ __all__ = [
     "InMemoryTraceSink",
     "JSONLTraceSink",
     "MethodDatasetView",
+    "MethodOutputError",
     "MethodRegistry",
     "ModuleSelection",
     "PreparedArtifact",
@@ -68,4 +80,13 @@ __all__ = [
     "TaskNotFoundError",
     "UnknownMethodError",
     "UsageStats",
+    "emit_experiment_outcome",
+    "ChatMessage",
+    "DashScopeOpenAIProvider",
+    "FullContextCoTMethod",
+    "LLMProvider",
+    "LLMProviderError",
+    "LLMRequest",
+    "LLMResponse",
+    "ProviderConfigurationError",
 ]

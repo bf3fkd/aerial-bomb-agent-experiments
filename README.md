@@ -4,8 +4,8 @@
 
 ## 当前状态
 
-- 已完成：问题定义、实验方法阶梯、统一接口 v1、公开数据/Gold 隔离仓库、单任务运行、方法注册、JSONL Trace、独立确定性评价、记忆模型、开源技术选型、评价原则，以及 `reconstructed-v1.0.0` 数据集。
-- 尚未开始：具体 Agent/RAG 方法、Prompt 定稿、模型接入和正式实验。
+- 已完成：问题定义、实验方法阶梯、统一接口 v1、公开数据/Gold 隔离仓库、单任务运行、方法注册、完整 JSONL Trace、独立确定性评价、B0 Full-context CoT 的 Mock 与真实单任务验证、阿里云百炼兼容 Provider，以及 `reconstructed-v1.0.0` 数据集。
+- 尚未开始：B1 及后续 Agent/RAG 方法、批量实验和正式结果分析。
 - 当前边界：仅研究概念级模块选择、需求匹配与兼容性验证，不纳入敏感制造参数或操作流程。
 
 ## 核心决定
@@ -40,8 +40,7 @@ Wenqiang Yuan et al., *A Model-Based Systems Engineering- and Large Language Mod
 
 ## 下一步
 
-1. Increment 6：固化 Prompt/Provider 并跑通 B0 Full-context CoT。
-2. 实现 B1 Flat RAG，并验证检索和实体链接指标。
+1. 实现 B1 Flat RAG，并验证检索和实体链接指标。
 3. 逐步增加 GraphRAG、层次索引和层次推理方法。
 4. 建立批量实验配置、结果聚合与可复现报告。
 5. 在 Agent 开发并行进行时，按校对清单逐步修订数据集。
@@ -62,3 +61,19 @@ make verify PYTHON=.venv/bin/python
 ```
 
 该命令会重新构建数据、生成质量报告并运行全部测试。
+
+## B0 单任务运行
+
+B0 将公开方法视图中的全部 33 个模块注入同一次模型调用，最终方案仍由独立评价器读取 Gold 判定。先在当前 shell 配置百炼密钥：
+
+```bash
+export DASHSCOPE_API_KEY="your-rotated-key"
+```
+
+运行一个开发任务：
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/run_b0.py
+```
+
+命令默认使用 300 秒超时和 8192 输出 tokens。它会在标准输出打印统一 `DesignResult` 和 `EvaluationReport`，并将完整 RunConfig、Prompt、`reasoning_content`、原始回答、规范化结果、独立评价、Token 与错误写入被 Git 忽略的 `runs/b0-trace.jsonl`。不要在包含秘密信息的需求上启用 Full Trace。

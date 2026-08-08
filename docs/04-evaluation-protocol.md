@@ -21,6 +21,33 @@
 
 验证模块组合是否满足预定义工程规则，例如接口兼容性、必需模块完整性和关键依赖闭合。
 
+### 1.4 当前统一评价输出
+
+```text
+EvaluationReport
+├── dataset_version / dataset_hash / ruleset_id
+├── status: passed | failed | not_evaluated
+├── entity_linking
+│   ├── passed / accuracy
+│   ├── missing_slots / unexpected_slots
+│   ├── unknown_module_ids
+│   └── wrong_subsystem_module_ids
+├── requirement_satisfaction
+│   ├── satisfied
+│   └── violation_rule_ids
+├── solution_validity
+│   ├── valid
+│   └── violation_rule_ids
+└── violations[]
+    ├── rule_id
+    ├── message
+    └── details
+```
+
+实体链接准确率以“模块 ID 存在且属于指定子系统”的槽位数除以必需槽位数。需求满足要求实体链接完整，并且没有 `RULE-SLOT-CONSTRAINTS` 或 `RULE-SYSTEM-BUDGET` 违反。方案有效性采用共享确定性规则的最终 `valid` 结果。
+
+规则核心只有一份，位于 `src/aerial_bomb_agent/validation_rules.py`；数据构建、Gold 重算和 `EvaluatorSuite` 共同调用。`EvaluatorSuite.evaluate` 只接收 `DesignResult` 与独立的 `EvaluationDatasetView`，评价结果不会返回给 `DesignMethod`。未成功生成方案的运行标记为 `not_evaluated`。
+
 ## 2. 补充指标
 
 - `Recall@K`：Gold 模块是否进入检索结果。
@@ -76,4 +103,3 @@ LLM Judge 不能看到方法名称，且其 Prompt、模型和版本必须固定
 - 三个核心指标和补充指标；
 - 耗时和 Token；
 - 所有版本标识。
-

@@ -4,8 +4,8 @@
 
 ## 当前状态
 
-- 已完成：问题定义、实验方法阶梯、统一接口方向、记忆模型、开源技术选型、评价原则，以及 `reconstructed-v1.0.0` 数据集。
-- 尚未开始：Agent 方法代码、Prompt 定稿、模型接入和正式实验。
+- 已完成：问题定义、实验方法阶梯、统一接口 v1、公开数据/Gold 隔离仓库、单任务运行、方法注册、JSONL Trace、独立确定性评价、记忆模型、开源技术选型、评价原则，以及 `reconstructed-v1.0.0` 数据集。
+- 尚未开始：具体 Agent/RAG 方法、Prompt 定稿、模型接入和正式实验。
 - 当前边界：仅研究概念级模块选择、需求匹配与兼容性验证，不纳入敏感制造参数或操作流程。
 
 ## 核心决定
@@ -40,16 +40,25 @@ Wenqiang Yuan et al., *A Model-Based Systems Engineering- and Large Language Mod
 
 ## 下一步
 
-1. 固化模块、任务、约束、方案和评价结果的 Pydantic Schema。
-2. 建立最小 Python 工程和依赖锁文件。
-3. 用开发场景跑通 B0 Full-context CoT。
-4. 实现 B1 Flat RAG，并验证检索和实体链接指标。
+1. Increment 6：固化 Prompt/Provider 并跑通 B0 Full-context CoT。
+2. 实现 B1 Flat RAG，并验证检索和实体链接指标。
+3. 逐步增加 GraphRAG、层次索引和层次推理方法。
+4. 建立批量实验配置、结果聚合与可复现报告。
 5. 在 Agent 开发并行进行时，按校对清单逐步修订数据集。
 
 ## 常用检查
 
+首次建立隔离环境：
+
 ```bash
-make verify
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+```
+
+执行完整验证：
+
+```bash
+make verify PYTHON=.venv/bin/python
 ```
 
 该命令会重新构建数据、生成质量报告并运行全部测试。

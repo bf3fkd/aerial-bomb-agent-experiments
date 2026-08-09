@@ -38,14 +38,11 @@
 
 Wenqiang Yuan et al., *A Model-Based Systems Engineering- and Large Language Model-Driven Method for Intelligent Generation of Aerial Bomb Design Solution*, Journal of Computing and Information Science in Engineering, 2026, DOI: `10.1115/1.4070795`。
 
-本机论文路径：`/Users/wangkaidi/Desktop/杭电/sci论文accepted/jcise-25-1403.pdf`。
-
 ## 下一步
 
-1. 审阅并合并 B1 Flat RAG，冻结首个可复现实验版本。
-2. 建立批量实验配置、结果聚合与可复现报告。
-3. 在独立增量中评审 B2 GraphRAG，再逐步增加层次索引和层次推理。
-4. 在 Agent 开发并行进行时，按校对清单逐步修订数据集。
+1. 建立批量实验配置、结果聚合与可复现报告。
+2. 在独立增量中评审 B2 GraphRAG，再逐步增加层次索引和层次推理。
+3. 在 Agent 开发并行进行时，按校对清单逐步修订数据集。
 
 ## 常用检查
 

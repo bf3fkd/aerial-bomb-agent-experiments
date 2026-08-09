@@ -8,7 +8,7 @@ from typing import Any, cast
 
 from pydantic import Field, JsonValue
 
-from .contracts import ContractModel, DesignResult, RunStatus
+from .contracts import ContractModel, DesignResult, EvidenceRef, RunStatus
 from .data import EvaluationDatasetView
 from .validation_rules import validate_solution
 
@@ -48,6 +48,17 @@ class SolutionValidityResult(ContractModel):
     violation_rule_ids: tuple[str, ...] = ()
 
 
+class RetrievalEvaluationResult(ContractModel):
+    top_k: int = Field(ge=1)
+    gold_module_ids: tuple[str, ...]
+    retrieved_module_ids: tuple[str, ...]
+    gold_hit_ranks: dict[str, int]
+    recall_at_k: float = Field(ge=0.0, le=1.0)
+    reciprocal_rank: float = Field(ge=0.0, le=1.0)
+    required_subsystem_coverage: float = Field(ge=0.0, le=1.0)
+    missing_required_subsystems: tuple[str, ...] = ()
+
+
 class EvaluationReport(ContractModel):
     run_id: str = Field(min_length=1)
     task_id: str = Field(min_length=1)
@@ -59,6 +70,7 @@ class EvaluationReport(ContractModel):
     entity_linking: EntityLinkResult
     requirement_satisfaction: RequirementSatisfactionResult
     solution_validity: SolutionValidityResult
+    retrieval: RetrievalEvaluationResult | None = None
     violations: tuple[RuleViolation, ...] = ()
 
 
@@ -81,6 +93,9 @@ class EvaluatorSuite:
             cast(list[str], evaluation_spec["required_slots"])
         )
         ruleset_id = cast(str, annotation["ruleset_id"])
+        retrieval = self._evaluate_retrieval(
+            result.evidence_refs, annotation, required_slots
+        )
 
         if result.status is not RunStatus.SUCCESS or result.solution is None:
             violation = RuleViolation(
@@ -109,6 +124,7 @@ class EvaluatorSuite:
                     satisfied=False
                 ),
                 solution_validity=SolutionValidityResult(valid=False),
+                retrieval=retrieval,
                 violations=(violation,),
             )
 
@@ -168,8 +184,96 @@ class EvaluatorSuite:
             entity_linking=entity_linking,
             requirement_satisfaction=requirement_satisfaction,
             solution_validity=solution_validity,
+            retrieval=retrieval,
             violations=violations,
         )
+
+    @classmethod
+    def _evaluate_retrieval(
+        cls,
+        evidence_refs: tuple[EvidenceRef, ...],
+        annotation: Mapping[str, JsonValue],
+        required_slots: tuple[str, ...],
+    ) -> RetrievalEvaluationResult | None:
+        retrieval_refs = tuple(
+            ref
+            for ref in evidence_refs
+            if ref.source_type == "retrieval_document"
+        )
+        if not retrieval_refs:
+            return None
+
+        ranked_refs = sorted(retrieval_refs, key=cls._retrieval_rank)
+        if [ref.rank for ref in ranked_refs] != list(
+            range(1, len(ranked_refs) + 1)
+        ):
+            raise ValueError("retrieval evidence ranks must be contiguous from 1")
+
+        relevant_by_slot = cls._mapping(
+            annotation, "relevant_module_ids_by_slot"
+        )
+        gold_module_ids = tuple(
+            sorted(
+                {
+                    module_id
+                    for module_ids in relevant_by_slot.values()
+                    for module_id in cls._string_list(
+                        module_ids, "relevant_module_ids_by_slot"
+                    )
+                }
+            )
+        )
+        gold = set(gold_module_ids)
+        retrieved_module_ids = tuple(
+            cls._evidence_metadata(ref, "module_id") for ref in ranked_refs
+        )
+        gold_hit_ranks: dict[str, int] = {}
+        for rank, module_id in enumerate(retrieved_module_ids, start=1):
+            if module_id in gold:
+                gold_hit_ranks.setdefault(module_id, rank)
+
+        retrieved_subsystems = {
+            cls._evidence_metadata(ref, "subsystem") for ref in ranked_refs
+        }
+        required = set(required_slots)
+        missing = tuple(sorted(required - retrieved_subsystems))
+        return RetrievalEvaluationResult(
+            top_k=len(ranked_refs),
+            gold_module_ids=gold_module_ids,
+            retrieved_module_ids=retrieved_module_ids,
+            gold_hit_ranks=gold_hit_ranks,
+            recall_at_k=(len(gold_hit_ranks) / len(gold) if gold else 0.0),
+            reciprocal_rank=(
+                1.0 / min(gold_hit_ranks.values()) if gold_hit_ranks else 0.0
+            ),
+            required_subsystem_coverage=(
+                len(required & retrieved_subsystems) / len(required)
+                if required
+                else 0.0
+            ),
+            missing_required_subsystems=missing,
+        )
+
+    @staticmethod
+    def _retrieval_rank(ref: EvidenceRef) -> int:
+        if ref.rank is None:
+            raise ValueError("retrieval evidence requires a rank")
+        return ref.rank
+
+    @staticmethod
+    def _evidence_metadata(ref: EvidenceRef, key: str) -> str:
+        value = ref.metadata.get(key)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"retrieval evidence requires metadata.{key}")
+        return value.strip()
+
+    @staticmethod
+    def _string_list(value: Any, field: str) -> tuple[str, ...]:
+        if not isinstance(value, list) or not all(
+            isinstance(item, str) and item.strip() for item in value
+        ):
+            raise ValueError(f"Gold annotation field {field!r} must contain lists")
+        return tuple(item.strip() for item in value)
 
     @staticmethod
     def _evaluate_entity_links(

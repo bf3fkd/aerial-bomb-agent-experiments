@@ -77,6 +77,30 @@ class TimeoutMethod(StubMethod):
         raise TimeoutError("model deadline exceeded")
 
 
+class MalformedRetrievalMethod(StubMethod):
+    method_id = "malformed_retrieval"
+
+    def solve(self, request, artifact, config, trace):
+        trace.emit(
+            TraceEvent(
+                run_id=config.run_id,
+                event_type="retrieval.completed",
+                payload={
+                    "hits": [
+                        {
+                            "document_id": "doc-1",
+                            "module_id": "module-1",
+                            "subsystem": "guidance",
+                            "rank": 2,
+                            "score": 0.5,
+                        }
+                    ]
+                },
+            )
+        )
+        return super().solve(request, artifact, config, trace)
+
+
 class ExperimentRunnerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -166,6 +190,21 @@ class ExperimentRunnerTest(unittest.TestCase):
                 StubMethod(), "D01-GENERAL-FIXED-TARGET", config
             )
         self.assertEqual(self.trace.events(config.run_id), ())
+
+    def test_malformed_retrieval_event_cannot_create_business_evidence(self):
+        result = self.runner.run_task(
+            MalformedRetrievalMethod(),
+            "D01-GENERAL-FIXED-TARGET",
+            self.config("malformed_retrieval"),
+        )
+
+        self.assertEqual(result.status, RunStatus.METHOD_ERROR)
+        self.assertEqual(result.evidence_refs, ())
+        self.assertIn("ranks must be contiguous", result.error_message)
+        self.assertNotIn(
+            "retrieval.completed",
+            [event.event_type for event in self.trace.events(result.run_id)],
+        )
 
 
 if __name__ == "__main__":

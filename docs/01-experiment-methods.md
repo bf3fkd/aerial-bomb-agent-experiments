@@ -42,6 +42,12 @@
 
 验收条件：可计算 Recall@K、正确模块排名、实体链接和最终方案指标。
 
+当前实现固定为 `method_id=flat_rag`、`prompt_version=b1-flat-rag-v1`。论文默认配置为百炼兼容 `deepseek-v3`、`text-embedding-v3`、1024 维和全局 Top-K=10；生成模型与 Embedding Provider 均通过协议注入，核心方法和自动化测试不需要云服务。
+
+严格 B1 使用项目内精确余弦检索，不引入向量数据库。文档索引以数据集哈希、`retrieval-document-v1`、Provider ID/版本、Embedding 模型和维度作为缓存身份，持久化为 `flat-rag-index-cache-v1`；Top-K、Prompt 和 LLM 配置不进入缓存身份。文档向量可跨任务复用，每个任务仍实时生成 Query 向量。
+
+单任务真实 smoke test 已验证云端适配器、缓存、检索、生成、Trace 和独立评价的完整数据流。开发任务的检索 `Recall@10=0.8571`、MRR=1、必需子系统覆盖率=1、实体链接准确率=1；最终组合违反槽位能力与接口闭合规则，因此评价失败。这是 baseline 的可测量输出，不通过重试或评价反馈自动修复。
+
 ### M3：B2 GraphRAG
 
 - 将开源 Microsoft GraphRAG 包装为独立方法适配器。

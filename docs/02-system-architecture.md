@@ -240,3 +240,45 @@ FullContextCoTMethod.solve
 Full Trace 保存完整消息、最终 `content` 和可选 `reasoning_content`；Basic Trace 只保存模型、Prompt 版本、Token 等元数据。Runner 监听标准 `llm.request` 和 `llm.response` 事件，把调用次数及 Token 汇总到 `DesignResult.usage`，但不会把评价结果反馈给 B0。
 
 B0 单任务入口默认采用 300 秒超时和 8192 输出 tokens。`run.started` 保存完整且不含密钥的 `RunConfig`；Runner 结束且独立评价完成后，入口通过 `emit_experiment_outcome` 追加 `run.result` 与 `evaluation.completed`。因此 JSONL 同时保留模型原文、规范化结果和评价结果，但事件顺序仍保证评价发生在生成之后。
+
+## 9. B1 Flat RAG 与索引缓存
+
+```text
+FlatRAGMethod.prepare
+├── MethodDatasetView.iter_retrieval_documents() ──> 33 份文档
+├── EmbeddingCacheIdentity
+│   ├── dataset hash / retrieval document Schema
+│   └── Provider ID / version / model / dimension
+├── FlatRAGIndexCacheStore.load()
+└── miss 或损坏 ──> DOCUMENT Embedding ──> FlatVectorIndex ──> 原子写入
+
+FlatRAGMethod.solve
+├── 原始 requirement_text ──> QUERY Embedding
+├── ExactCosineRetriever ──> 全局 Top-K RetrievalHit
+├── 检索证据 + task + CandidateSolution Schema ──> 单次 LLM
+└── CandidateSolution ──> DesignResult ──> 独立 EvaluationReport
+```
+
+`EmbeddingProvider` 暴露稳定 `provider_id`、`provider_version` 和 `embed(EmbeddingRequest)`。请求显式区分 DOCUMENT/QUERY，冻结文本顺序、模型和维度；响应必须包含数量一致、等维、有限且非零的向量。百炼适配器使用 `text-embedding-v3`，每批最多 10 条并校验响应索引、模型和 1024 维合同。测试使用相同协议的确定性 Fake，不需要 Key 或网络。
+
+`RetrievalHit` 保存 document/module/subsystem、从 1 开始的 rank、`[-1, 1]` 余弦分数、文本和元数据。`ExactCosineRetriever` 对全部文档执行精确余弦排序；同分时按稳定 `document_id` 排序。B1 不做按子系统检索、Agent 循环、验证后修复或 GraphRAG。
+
+### 9.1 生成索引缓存
+
+默认缓存路径为 `runs/indexes/flat-rag/<cache-key>.json`，格式 `flat-rag-index-cache-v1`。cache key 是以下身份字段的规范 JSON SHA-256：
+
+- dataset hash；
+- `retrieval-document-v1`；
+- Embedding Provider ID 和兼容版本；
+- Embedding 模型；
+- 向量维度。
+
+文件同时保存序列化 `FlatVectorIndex`、`index_hash` 和 `content_hash`。读取会验证格式、身份、两个哈希以及 Provider/模型/维度；缺失或损坏时安全重建。写入使用同目录临时文件、flush、`fsync` 和 `os.replace`。Top-K、Prompt 和 LLM 配置刻意不进入缓存身份，Query 向量不缓存。该目录属于 Git 忽略的生成产物，不修改 `data/`。
+
+### 9.2 Prompt、Trace 与运行入口
+
+B1 的 system Prompt 只允许使用检索证据、要求每个必需槽位恰好一个模块并输出公共 Schema。user Prompt 包含原始任务、全局 Top-K 文档和 `CandidateSolution` JSON Schema；Gold、评价规则和评价结果不会进入 Prompt。
+
+Full Trace 保存 Query、检索文本/分数、完整 LLM 消息和原始响应；Basic Trace 仅保留可复现元数据与排名，不保存原始 Query、证据文本或模型内容。标准事件为 `retrieval.completed`、`llm.request`、`llm.response` 及错误/解析事件，业务 `EvidenceRef` 只从已校验的检索事件生成。
+
+`scripts/run_b1.py` 默认运行一个开发任务，冻结 `deepseek-v3`、`text-embedding-v3`、1024 维、Top-K=10、温度 0、300 秒超时和 8192 输出 tokens。入口写入 JSONL Trace，运行结束后追加规范化 `DesignResult` 与独立 `EvaluationReport`。当前 `RunUsage` 汇总 LLM 的延迟、输入/输出 Token 和调用次数；Embedding token 用量尚未进入统一结果，正式成本分析需单独补齐。

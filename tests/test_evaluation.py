@@ -4,6 +4,7 @@ from pathlib import Path
 from aerial_bomb_agent import (
     CandidateSolution,
     DesignResult,
+    EvidenceRef,
     EvaluationStatus,
     EvaluatorSuite,
     FileDatasetRepository,
@@ -24,7 +25,7 @@ class EvaluatorSuiteTest(unittest.TestCase):
         cls.evaluator = EvaluatorSuite()
         cls.preferred = dict(cls.dataset.get_gold(TASK_ID)["preferred_solution"])
 
-    def result(self, solution):
+    def result(self, solution, evidence_refs=()):
         return DesignResult(
             run_id="run-evaluation",
             task_id=TASK_ID,
@@ -36,6 +37,7 @@ class EvaluatorSuiteTest(unittest.TestCase):
                     for slot, module_id in solution.items()
                 )
             ),
+            evidence_refs=evidence_refs,
         )
 
     def test_preferred_solution_passes_all_evaluations(self):
@@ -51,7 +53,91 @@ class EvaluatorSuiteTest(unittest.TestCase):
         self.assertEqual(report.entity_linking.accuracy, 1.0)
         self.assertTrue(report.requirement_satisfaction.satisfied)
         self.assertTrue(report.solution_validity.valid)
+        self.assertIsNone(report.retrieval)
         self.assertEqual(report.violations, ())
+
+    def test_retrieval_metrics_use_all_relevant_gold_modules(self):
+        retrieved = (
+            ("GDS-SEEK-IIR", "guidance"),
+            ("GDS-COMP-MAIN", "guidance"),
+            ("PPS-BATT-TH", "power_propulsion"),
+            ("BBS-250-COMP", "bomb_body"),
+            ("WHD-FRG-500", "warhead"),
+            ("FZE-ELEC-ID", "fuze"),
+            ("SCS-ACT-ELEC", "stabilization_control"),
+        )
+        evidence_refs = tuple(
+            EvidenceRef(
+                source_type="retrieval_document",
+                source_id=f"DOC-{rank:02d}",
+                rank=rank,
+                score=1.0 - rank / 100,
+                metadata={"module_id": module_id, "subsystem": subsystem},
+            )
+            for rank, (module_id, subsystem) in enumerate(retrieved, start=1)
+        )
+
+        report = self.evaluator.evaluate(
+            self.result(self.preferred, evidence_refs), self.dataset
+        )
+
+        self.assertIsNotNone(report.retrieval)
+        retrieval = report.retrieval
+        assert retrieval is not None
+        self.assertEqual(retrieval.top_k, 7)
+        self.assertEqual(
+            retrieval.retrieved_module_ids,
+            tuple(module_id for module_id, _ in retrieved),
+        )
+        self.assertEqual(
+            retrieval.gold_hit_ranks,
+            {
+                "GDS-COMP-MAIN": 2,
+                "PPS-BATT-TH": 3,
+                "WHD-FRG-500": 5,
+                "FZE-ELEC-ID": 6,
+                "SCS-ACT-ELEC": 7,
+            },
+        )
+        self.assertEqual(len(retrieval.gold_module_ids), 7)
+        self.assertAlmostEqual(retrieval.recall_at_k, 5 / 7)
+        self.assertEqual(retrieval.reciprocal_rank, 0.5)
+        self.assertEqual(retrieval.required_subsystem_coverage, 1.0)
+        self.assertEqual(retrieval.missing_required_subsystems, ())
+
+    def test_retrieval_reports_missing_required_subsystems(self):
+        evidence_refs = (
+            EvidenceRef(
+                source_type="retrieval_document",
+                source_id="DOC-01",
+                rank=1,
+                score=0.9,
+                metadata={"module_id": "GDS-SEEK-IIR", "subsystem": "guidance"},
+            ),
+            EvidenceRef(
+                source_type="retrieval_document",
+                source_id="DOC-02",
+                rank=2,
+                score=0.8,
+                metadata={
+                    "module_id": "PPS-BATT-TH",
+                    "subsystem": "power_propulsion",
+                },
+            ),
+        )
+
+        report = self.evaluator.evaluate(
+            self.result(self.preferred, evidence_refs), self.dataset
+        )
+
+        assert report.retrieval is not None
+        self.assertAlmostEqual(
+            report.retrieval.required_subsystem_coverage, 2 / 6
+        )
+        self.assertEqual(
+            report.retrieval.missing_required_subsystems,
+            ("bomb_body", "fuze", "stabilization_control", "warhead"),
+        )
 
     def test_unknown_module_fails_entity_linking(self):
         solution = dict(self.preferred)

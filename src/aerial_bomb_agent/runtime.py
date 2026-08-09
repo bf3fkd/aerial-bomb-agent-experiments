@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from math import isfinite
 from time import perf_counter
 
 from pydantic import JsonValue, ValidationError
@@ -11,6 +12,7 @@ from .contracts import (
     CandidateSolution,
     DesignMethod,
     DesignResult,
+    EvidenceRef,
     MethodOutputError,
     PreparedArtifact,
     RunConfig,
@@ -52,9 +54,17 @@ class _RunTraceSink:
         self._input_tokens = 0
         self._output_tokens = 0
         self._llm_call_count = 0
+        self._evidence_refs: list[EvidenceRef] = []
 
     def emit(self, event: TraceEvent) -> None:
+        evidence_refs: tuple[EvidenceRef, ...] = ()
+        if (
+            event.run_id == self._run_id
+            and event.event_type == "retrieval.completed"
+        ):
+            evidence_refs = self._retrieval_evidence(event)
         self._target.emit(event)
+        self._evidence_refs.extend(evidence_refs)
         # 用量从标准事件汇总，保持 DesignMethod 的返回契约只包含候选方案。
         if event.run_id != self._run_id:
             return
@@ -74,9 +84,63 @@ class _RunTraceSink:
             llm_call_count=self._llm_call_count,
         )
 
+    def evidence_refs(self) -> tuple[EvidenceRef, ...]:
+        return tuple(self._evidence_refs)
+
     @staticmethod
     def _token_count(value: JsonValue | None) -> int:
         return value if isinstance(value, int) and not isinstance(value, bool) else 0
+
+    @staticmethod
+    def _retrieval_evidence(event: TraceEvent) -> tuple[EvidenceRef, ...]:
+        hits = event.payload.get("hits")
+        if not isinstance(hits, list) or not hits:
+            raise ValueError("retrieval.completed requires a non-empty hits list")
+        evidence_refs = []
+        source_ids = set()
+        for expected_rank, hit in enumerate(hits, start=1):
+            if not isinstance(hit, dict):
+                raise ValueError("retrieval.completed hit must be an object")
+            document_id = hit.get("document_id")
+            module_id = hit.get("module_id")
+            subsystem = hit.get("subsystem")
+            rank = hit.get("rank")
+            score = hit.get("score")
+            if not isinstance(document_id, str) or not document_id.strip():
+                raise ValueError("retrieval hit requires document_id")
+            document_id = document_id.strip()
+            if document_id in source_ids:
+                raise ValueError("retrieval hits contain duplicate document IDs")
+            if not isinstance(module_id, str) or not module_id.strip():
+                raise ValueError("retrieval hit requires module_id")
+            module_id = module_id.strip()
+            if not isinstance(subsystem, str) or not subsystem.strip():
+                raise ValueError("retrieval hit requires subsystem")
+            subsystem = subsystem.strip()
+            if (
+                isinstance(rank, bool)
+                or not isinstance(rank, int)
+                or rank != expected_rank
+            ):
+                raise ValueError("retrieval hit ranks must be contiguous from 1")
+            if isinstance(score, bool) or not isinstance(score, (int, float)):
+                raise ValueError("retrieval hit requires a numeric score")
+            if not isfinite(score):
+                raise ValueError("retrieval hit score must be finite")
+            source_ids.add(document_id)
+            evidence_refs.append(
+                EvidenceRef(
+                    source_type="retrieval_document",
+                    source_id=document_id,
+                    rank=rank,
+                    score=float(score),
+                    metadata={
+                        "module_id": module_id,
+                        "subsystem": subsystem,
+                    },
+                )
+            )
+        return tuple(evidence_refs)
 
 
 class ExperimentRunner:
@@ -248,6 +312,7 @@ class ExperimentRunner:
             method_id=config.method_id,
             status=status,
             solution=solution,
+            evidence_refs=trace.evidence_refs(),
             usage=trace.usage(latency_ms),
             error_message=error_message,
         )

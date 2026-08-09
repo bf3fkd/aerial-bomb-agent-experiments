@@ -103,3 +103,23 @@ LLM Judge 不能看到方法名称，且其 Prompt、模型和版本必须固定
 - 三个核心指标和补充指标；
 - 耗时和 Token；
 - 所有版本标识。
+
+## 7. B1 实现验收记录
+
+B1 的实现验收与方法效果分开判断：实现验收要求真实或 Fake Provider 能完成文档 Embedding、每任务 Query Embedding、全局 Top-K、单次生成、统一结果、检索指标和独立评价；方法效果则由任务级 `EvaluationReport` 和后续批量统计决定。某次方案评价失败不能被改写为运行失败，也不能反过来否定 Trace、缓存或评价器的正确性。
+
+2026-08-08 使用开发任务 `D01-GENERAL-FIXED-TARGET` 完成一次真实零重试 smoke test，配置为 `deepseek-v3`、`text-embedding-v3`、1024 维、Top-K=10、温度 0。结果如下：
+
+| 指标 | 结果 |
+|---|---:|
+| 运行状态 | success |
+| Recall@10 | 0.8571 |
+| MRR | 1.0 |
+| 必需子系统覆盖率 | 1.0 |
+| 实体链接准确率 | 1.0 |
+| 需求满足 | false |
+| 方案有效 | false |
+| LLM 调用 | 1 |
+| LLM 输入 / 输出 Token | 1992 / 446 |
+
+正确的 `BBS-500-AERO` 已进入检索第 8 位，但模型选择了第 7 位的 `BBS-250-COMP`。后者缺少 `standard_carriage`，也不能为 `WHD-HE-500` 提供所需 `MOUNT-MEDIUM`，因此触发 `RULE-SLOT-CONSTRAINTS` 和 `RULE-INTERFACE-CLOSURE`。该单次开发集结果只验证真实链路和评价边界，不作为正式效果结论；正式结论必须运行冻结任务集、重复轮次和聚合统计。若据此调整 Prompt，必须提升 Prompt/方法版本，并禁止使用测试集调参。

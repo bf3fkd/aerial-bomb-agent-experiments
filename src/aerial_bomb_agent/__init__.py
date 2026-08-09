@@ -29,6 +29,7 @@ from .evaluation import (
     EvaluationStatus,
     EvaluatorSuite,
     RequirementSatisfactionResult,
+    RetrievalEvaluationResult,
     RuleViolation,
     SolutionValidityResult,
 )
@@ -36,13 +37,23 @@ from .registry import DuplicateMethodError, MethodRegistry, UnknownMethodError
 from .methods import FullContextCoTMethod
 from .providers import (
     ChatMessage,
+    DashScopeEmbeddingProvider,
     DashScopeOpenAIProvider,
+    EmbeddingProviderError,
     LLMProvider,
     LLMProviderError,
     LLMRequest,
     LLMResponse,
     ProviderConfigurationError,
 )
+from .retrieval import (
+    EmbeddingInputType,
+    EmbeddingProvider,
+    EmbeddingRequest,
+    EmbeddingResponse,
+    RetrievalHit,
+)
+from .flat_rag import FlatRAGMethod
 from .runtime import ExperimentRunner, InMemoryTraceSink
 from .tracing import JSONLTraceSink, TraceStoreError, emit_experiment_outcome
 
@@ -53,6 +64,10 @@ __all__ = [
     "DesignResult",
     "DatasetLoadError",
     "DuplicateMethodError",
+    "EmbeddingInputType",
+    "EmbeddingProvider",
+    "EmbeddingRequest",
+    "EmbeddingResponse",
     "EvidenceRef",
     "EntityLinkResult",
     "EvaluationDatasetView",
@@ -61,6 +76,7 @@ __all__ = [
     "EvaluatorSuite",
     "ExperimentRunner",
     "FileDatasetRepository",
+    "FlatRAGMethod",
     "InMemoryTraceSink",
     "JSONLTraceSink",
     "MethodDatasetView",
@@ -71,6 +87,7 @@ __all__ = [
     "RunConfig",
     "RunStatus",
     "RequirementSatisfactionResult",
+    "RetrievalEvaluationResult",
     "RuleViolation",
     "SolutionValidityResult",
     "TraceEvent",
@@ -82,11 +99,14 @@ __all__ = [
     "UsageStats",
     "emit_experiment_outcome",
     "ChatMessage",
+    "DashScopeEmbeddingProvider",
     "DashScopeOpenAIProvider",
+    "EmbeddingProviderError",
     "FullContextCoTMethod",
     "LLMProvider",
     "LLMProviderError",
     "LLMRequest",
     "LLMResponse",
     "ProviderConfigurationError",
+    "RetrievalHit",
 ]
